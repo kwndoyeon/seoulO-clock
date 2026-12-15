@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seoul O’Clock — Region</title>
+  <meta name="description" content="서울 9개 권역의 시간대별 생활인구와 상대 밀집도를 낮과 밤으로 비교하고, 사람들이 모이는 장소를 사진과 소리로 탐색하는 상세 페이지입니다.">
+  <meta name="author" content="Doyeoun Kwon">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Seoul O’Clock">
+  <meta property="og:title" content="Seoul O’Clock — Region">
+  <meta property="og:description" content="서울 9개 권역의 시간대별 생활인구와 상대 밀집도를 낮과 밤으로 비교하고, 사람들이 모이는 장소를 사진과 소리로 탐색하는 상세 페이지입니다.">
+  <meta property="og:locale" content="ko_KR">
+
+  <!--
+    CREDITS / SOURCE ATTRIBUTION
+    Project: Seoul O’Clock
+    Design & Development: 권도연 (Doyeoun Kwon)
+
+    Population data
+    - Seoul Metropolitan Government / KT, Seoul Open Data Plaza
+      https://data.seoul.go.kr/
+    - Included dataset: LOCAL_PEOPLE_DONG (CSV), 2026-07-31
+      https://data.seoul.go.kr/dataList/OA-14991/S/1/datasetView.do
+    - API configured in config.js: Spop250mLocalResdDong (OA-23016)
+
+    Maps and geographic boundaries
+    - Overture Maps Foundation: https://overturemaps.org/
+    - OpenStreetMap contributors: https://www.openstreetmap.org/copyright
+    - OpenFreeMap (Positron): https://openfreemap.org/
+    - Administrative boundaries: raqoon886 / Local_HangJeongDong
+      https://github.com/raqoon886/Local_HangJeongDong
+
+    Photographs
+    - Wikimedia Commons: https://commons.wikimedia.org/
+    - Individual image sources and available creator names are listed in
+      photos.js and linked from the region detail page.
+      See each original file page for its license and attribution.
+
+    Sound recordings (Freesound; licenses as listed in project README)
+    - puterijessica, Korea Subway Station with train arrival announcement
+      https://freesound.org/s/180893/ (CC BY 3.0)
+    - ultradust (Andi Roselund), Seoul Sounds (CC BY 4.0)
+      Outdoor Festival 1: https://freesound.org/s/168033/
+      Restaurant Ambiance: https://freesound.org/s/167732/
+      City Fountain 1: https://freesound.org/s/168031/
+      Subway Ambiance: https://freesound.org/s/167737/
+    - Additional ambient sounds are synthesized using Web Audio.
+      Recordings may be looped, volume-adjusted and mixed with synthesized sounds.
+
+    Typography
+    - Pretendard v1.3.9: https://github.com/orioncactus/pretendard
+    - KoPubWorld Dotum: https://www.kopus.org/
+
+    Libraries
+    - D3.js v7: https://d3js.org/
+    - MapLibre GL JS v5: https://maplibre.org/
+    - PMTiles v4: https://github.com/protomaps/PMTiles
+  -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-kopubworld@1.0/dotum.min.css">
+  <link rel="stylesheet" href="detail.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+<!-- ───────── 좌측 패널 (메인과 같은 구조, 흰 바탕) ───────── -->
+<aside id="dside">
+  <h1 class="logo" aria-label="Seoul O’Clock"><a href="index.html" title="전체 지도로"><canvas id="logo"></canvas></a></h1>
+
+  <!-- 이 권역의 행정동 모자이크 (하루 평균 밀도) -->
+  <div class="zmap"><canvas id="zmap"></canvas></div>
+
+  <ol id="zones"></ol>
+</aside>
+
+<!-- ───────── 권역 제목 + 낮 / 밤 표 ───────── -->
+<header class="dhead">
+  <div class="current"><b id="cur-num"></b><span id="cur-name"></span><small id="cur-gus"></small></div>
+  <div class="modes">
+    <span>밀집도 기준</span>
+    <button type="button" data-mode="region" class="on">권역 내 비교</button>
+    <button type="button" data-mode="city">9개 권역 비교</button>
+    <span class="sep"></span>
+    <button type="button" id="soundBtn" title="사진에 마우스를 올리면 그 장소의 소리가 나요">소리 끄기</button>
+  </div>
+</header>
+<main id="chartWrap">
+  <svg id="chart"></svg>
+  <div id="tip" class="hidden"></div>
+  <div id="loading">생활인구 데이터를 불러오는 중…</div>
+</main>
+
+<p class="credits">소리 출처 (freesound.org, CC BY): <a href="https://freesound.org/s/180893/" target="_blank" rel="noopener">puterijessica — Korea Subway Station</a> · <a href="https://freesound.org/people/ultradust/packs/10234/" target="_blank" rel="noopener">ultradust — Seoul Sounds</a></p>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="config.js"></script>
+<script src="zones.js"></script>
+<script src="data.js"></script>
+<script src="mosaic.js"></script>
+<script src="logo.js"></script>
+<script src="photos.js"></script>
+<script src="sound.js"></script>
+<script src="detail.js"></script>
+</body>
+</html>

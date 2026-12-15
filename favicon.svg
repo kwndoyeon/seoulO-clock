@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Seoul O'Clock 로고의 O 시계: 빨간 원 + 각진 바늘 -->
+  <circle cx="16" cy="16" r="13" fill="none" stroke="#FD3D2E" stroke-width="3.6"/>
+  <line x1="16" y1="16" x2="22.4" y2="9.6" stroke="#FD3D2E" stroke-width="2.6" stroke-linecap="butt"/>
+</svg>
